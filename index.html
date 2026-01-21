@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BDAI X 협력 학회 로고 맞히기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.07), transparent 32%),
+                     radial-gradient(circle at 82% 12%, rgba(245, 158, 11, 0.07), transparent 36%),
+                     linear-gradient(120deg, #050915 0%, #0a1022 60%, #050915 100%);
+      --panel: #0f1a32;
+      --card: #111d39;
+      --accent: #22d3ee;
+      --accent-2: #f59e0b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --success: #34d399;
+      --danger: #f87171;
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --border-strong: rgba(255, 255, 255, 0.12);
+      --shadow: 0 24px 44px rgba(0, 0, 0, 0.28);
+      --surface-glow: rgba(255, 255, 255, 0.05);
+      --hint-bg: rgba(0, 0, 0, 0.35);
+    }
+
+    body[data-theme="light"] {
+      --bg-gradient: radial-gradient(circle at 16% 16%, rgba(14, 165, 233, 0.16), transparent 32%),
+                     radial-gradient(circle at 84% 12%, rgba(245, 158, 11, 0.12), transparent 36%),
+                     linear-gradient(135deg, #f8fbff 0%, #eef2ff 55%, #f8fbff 100%);
+      --panel: #ffffff;
+      --card: #f8fafc;
+      --accent: #0ea5e9;
+      --accent-2: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --success: #16a34a;
+      --danger: #ef4444;
+      --border-soft: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --shadow: 0 22px 48px rgba(15, 23, 42, 0.16);
+      --surface-glow: rgba(15, 23, 42, 0.04);
+      --hint-bg: rgba(255, 255, 255, 0.7);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Space Grotesk", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px 48px;
+      transition: background 0.4s ease, color 0.25s ease;
+    }
+
+    .shell {
+      width: min(1100px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: fade-in 0.45s ease-out;
+    }
+
+    header.hero {
+      display: grid;
+      gap: 10px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .banner-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-soft);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 12px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: transparent;
+      color: #ffffff;
+      font-weight: 700;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      animation: floaty 2.6s ease-in-out infinite;
+    }
+
+    .scroll-hint.hidden {
+      display: none;
+    }
+
+    @keyframes floaty {
+      0% { transform: translateY(-4px); }
+      50% { transform: translateY(2px); }
+      100% { transform: translateY(-4px); }
+    }
+
+    .banner-img {
+      width: 100%;
+      display: block;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .lede {
+      margin: 0;
+      color: var(--muted);
+      max-width: 720px;
+      line-height: 1.5;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--surface-glow);
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(34, 211, 238, 0.12);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .quiz-card {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .logo-area {
+      background: transparent;
+      border-radius: 16px;
+      padding: 0;
+      border: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .logo-frame {
+      background: transparent;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-frame img {
+      max-width: min(420px, 90%);
+      max-height: 220px;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.35));
+      z-index: 1;
+    }
+
+    .logo-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(3px);
+      border-radius: 12px;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .logo-fallback.visible {
+      opacity: 1;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    button {
+      font: inherit;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .ghost-button {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-glow);
+      color: var(--text);
+      border: 1px solid var(--border-soft);
+    }
+
+    .ghost-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .theme-toggle {
+      white-space: nowrap;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding-inline: 12px;
+      width: 44px;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .choice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      text-align: center;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      box-shadow: inset 0 0 0 0 rgba(34, 211, 238, 0.25);
+    }
+
+    .choice:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.35), 0 12px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .choice:disabled {
+      cursor: default;
+      opacity: 0.8;
+    }
+
+    .choice.correct {
+      border-color: rgba(52, 211, 153, 0.8);
+      box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.7), 0 10px 18px rgba(52, 211, 153, 0.18);
+      background: linear-gradient(160deg, rgba(52, 211, 153, 0.18), rgba(52, 211, 153, 0.08));
+    }
+
+    .choice.wrong {
+      border-color: rgba(248, 113, 113, 0.8);
+      box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.7), 0 10px 18px rgba(248, 113, 113, 0.18);
+      background: linear-gradient(160deg, rgba(248, 113, 113, 0.18), rgba(248, 113, 113, 0.08));
+    }
+
+    .feedback {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .feedback .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      font-weight: 800;
+      color: #0a0f1f;
+    }
+
+    .badge.success {
+      background: var(--success);
+    }
+
+    .badge.danger {
+      background: var(--danger);
+    }
+
+    .detail {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--border-soft);
+      display: grid;
+      gap: 8px;
+    }
+
+    .detail.hidden {
+      display: none;
+    }
+
+    .success-banner {
+      display: none;
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.08), rgba(52, 211, 153, 0.12));
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      gap: 6px;
+    }
+
+    .success-banner.visible {
+      display: grid;
+    }
+
+    .success-title {
+      margin: 0;
+      font-size: clamp(26px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+    }
+
+    .success-note {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.01em;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .detail-text {
+      display: grid;
+      gap: 4px;
+    }
+
+    .info-head {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .qr-box {
+      background: var(--surface-glow);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px;
+      display: grid;
+      gap: 4px;
+      text-align: center;
+      width: 140px;
+    }
+
+    .qr-box.hidden {
+      display: none;
+    }
+
+    .qr-box img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .qr-label {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      word-break: break-all;
+    }
+
+    .contact-line {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .contact-line a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: var(--surface-glow);
+      border: 1px solid var(--border-soft);
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .contact-chip:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .contact-chip.disabled {
+      opacity: 0.55;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .logo-frame {
+        min-height: 220px;
+      }
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="topbar">
+        <button class="ghost-button theme-toggle" id="theme-toggle">🌙</button>
+      </div>
+      <div class="banner-wrap">
+        <img src="asset/banner.png" alt="BDAI X 협력 배너" class="banner-img" />
+        <div class="scroll-hint" id="scroll-hint">아래로 스크롤해 주세요 ↓</div>
+      </div>
+      <h1>BDAI X 협력 학회 로고 맞히기</h1>
+      <p class="lede">로고를 보고 학회 이름을 선택하세요. (3개 정답 시 미션 성공!)</p>
+      <div class="pill" id="status-pill"><span class="dot"></span><span id="status-text">데이터 로딩 중...</span></div>
+    </header>
+
+    <section class="card quiz-card">
+      <div class="logo-area">
+        <div class="logo-frame">
+          <img id="logo-img" alt="학회 로고" />
+          <div class="logo-fallback" id="logo-fallback">로고를 불러올 수 없어요</div>
+        </div>
+        <div class="button-row">
+          <button class="ghost-button" id="next-btn">다음 문제</button>
+        </div>
+      </div>
+
+      <div class="choices" id="choice-list"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="detail hidden" id="detail-panel">
+        <div class="detail-row">
+          <div class="detail-text">
+            <div class="info-head" id="info-headline"></div>
+            <div class="contact-line" id="contact-line"></div>
+          </div>
+          <div class="qr-box hidden" id="qr-box">
+            <img id="info-qr" alt="Instagram QR" />
+            <div class="qr-label">instagram</div>
+          </div>
+        </div>
+      </div>
+      <div class="success-banner" id="success-banner">
+        <div class="success-title">성공!</div>
+        <div class="success-note">운영진에게 스탬프를 받아 주세요.</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CSV_PATH = './asset/info.csv';
+    const FALLBACK_DATA = [
+      {"id":"insight","name":"INSIGHT","mail":"insightsguniv@gmail.com","info":"서강대학교 경영 데이터 사이언스 학회","instagram":"insight_sg"},
+      {"id":"esaa","name":"ESAA","mail":"2329006@ewhain.net","info":"이화여대 통계 분석 학회","instagram":"esaa_ewha"},
+      {"id":"dsap","name":"DSAP","mail":"ddsapdsap@gmail.com","info":"덕성여자대학교 정보통계학전공 동아리","instagram":"dsap_official"},
+      {"id":"epoch","name":"EPOCH","mail":"epoch.team.ds@gmail.com","info":"데이터 사이언스 연합 동아리","instagram":"epoch.ds_"},
+      {"id":"ibas","name":"IBAS","mail":"gustn4947@naver.com","info":"인하대학교 데이터분석 동아리","instagram":"inha_ibas.official"},
+      {"id":"baf","name":"비어플","mail":"dgstatbaf@gmail.com","info":"동국대학교 빅데이터 학회","instagram":"bafdgu"},
+      {"id":"dajavu","name":"Daja Vu","mail":"kimjiwookjw@gmail.com","info":"성신여자대학교 통계학과 빅데이터 분석 동아리","instagram":"sswu_dajavu"},
+      {"id":"kuggle","name":"KUGGLE","mail":"forkuggle@gmail.com","info":"건국대학교 응용통계학화 데이터 사이언스 학회","instagram":"__kuggle__"},
+      {"id":"parrot","name":"Parrot","mail":"sgparrot2019@gmail.com","info":"서강대학교 데이터 사이언스 학회","instagram":"sogang_parrot"},
+      {"id":"matrix","name":"MATRIX","mail":"hongik.matrix@gmail.com","info":"홍익대학교 인공지능 학회","instagram":"hongik_matrix"},
+      {"id":"dartb","name":"DArt-B","mail":"dartbofficial@naver.com","info":"중앙대학교 데이터 분석 학회","instagram":"dart_b_official"},
+      {"id":"boaz","name":"BOAZ","mail":"boazbigdata@naver.com","info":"국내 최초 빅데이터 연합 동아리","instagram":"boaz_bigdata"},
+      {"id":"tave","name":"TAVE","mail":"t-ave@naver.com","info":"대학생 IT 연합 동아리","instagram":"tave_wave"},
+      {"id":"misa","name":"시경연","mail":"cjy20054@uos.ac.kr","info":"서울시립대학교 경영대학 IT·MIS 학회","instagram":"uos_misa"},
+      {"id":"sgcc","name":"SGCC","mail":"sgccofficial2024@gmail.com","info":"서강대학교 중앙 컴퓨터 동아리","instagram":"sgcc_sogang"},
+      {"id":"ycc","name":"YCC","mail":"yonseicomputerclub@gmail.com","info":"연세대학교 중앙 컴퓨터 동아리","instagram":"yonsei_computer_club"}
+    ];
+
+    const BUTTON_LABELS = {
+      default: '다음 문제',
+      retry: '다시하기',
+      restart: '처음으로',
+    };
+
+    const TARGET_CORRECT = 3;
+    const THEME_KEY = 'logo-quiz-theme';
+
+    const state = {
+      data: [],
+      imageCache: {},
+      current: null,
+      hasAnswered: false,
+      dataSource: 'csv',
+      correctCount: 0,
+      isComplete: false,
+      usedIds: new Set(),
+      lastId: null,
+    };
+
+    function applyTheme(nextTheme) {
+      document.body.setAttribute('data-theme', nextTheme);
+      const toggle = document.getElementById('theme-toggle');
+      if (toggle) {
+        toggle.textContent = nextTheme === 'light' ? '🌙' : '☀️';
+      }
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      const initial = saved || (prefersLight ? 'light' : 'dark');
+      applyTheme(initial);
+    }
+
+    function toggleTheme() {
+      const current = document.body.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const next = current === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      localStorage.setItem(THEME_KEY, next);
+    }
+
+    function parseCsv(text) {
+      const lines = text.trim().split(/\r?\n/).filter(Boolean);
+      const rows = lines.slice(1);
+      return rows.map((line) => {
+        const cells = line.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g) || [];
+        const [id = '', name = '', mail = '', info = '', instagram = ''] = cells.map((cell) =>
+          cell.replace(/^"|"$/g, '').trim()
+        );
+        return { id, name, mail, info, instagram };
+      });
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch(CSV_PATH, { cache: 'no-store' });
+        if (!res.ok) {
+          throw new Error(`CSV 응답 오류: ${res.status}`);
+        }
+        const parsed = parseCsv(await res.text());
+        if (parsed.length < 3) {
+          throw new Error('CSV에 데이터가 부족합니다.');
+        }
+        return { data: parsed, source: 'csv' };
+      } catch (error) {
+        console.warn('CSV 로드 실패, 내장 데이터로 대체합니다.', error);
+        return { data: FALLBACK_DATA, source: 'fallback' };
+      }
+    }
+
+    function shuffle(array) {
+      const result = [...array];
+      for (let i = result.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+      }
+      return result;
+    }
+
+    function pickAnswer() {
+      if (!state.data.length) return null;
+      if (state.usedIds.size >= state.data.length) {
+        state.usedIds = new Set();
+      }
+      const unused = state.data.filter((item) => !state.usedIds.has(item.id));
+      let pool = unused.length ? unused : state.data;
+      if (state.lastId && pool.length > 1) {
+        const withoutLast = pool.filter((item) => item.id !== state.lastId);
+        if (withoutLast.length) {
+          pool = withoutLast;
+        }
+      }
+      const idx = Math.floor(Math.random() * pool.length);
+      const selected = pool[idx];
+      state.usedIds.add(selected.id);
+      state.lastId = selected.id;
+      return selected;
+    }
+
+    function buildOptions(answer) {
+      const pool = state.data.filter((item) => item.id !== answer.id);
+      const others = shuffle(pool).slice(0, 2);
+      return shuffle([answer, ...others]);
+    }
+
+    function imageCandidates(id) {
+      return [
+        `asset/logo/logo_${id}.png`,
+        `asset/logo/logo_${id}.jpeg`,
+        `asset/logo/logo_${id}.jpg`,
+        `asset/logo/${id}_logo.png`,
+        `asset/logo/${id}_logo.jpeg`,
+        `asset/logo/${id}_logo.jpg`,
+      ];
+    }
+
+    function doesImageExist(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = url + `?v=${Date.now()}`;
+      });
+    }
+
+    async function resolveImage(id) {
+      if (id in state.imageCache) return state.imageCache[id];
+      const candidates = imageCandidates(id);
+      for (const candidate of candidates) {
+        const ok = await doesImageExist(candidate);
+        if (ok) {
+          state.imageCache[id] = candidate;
+          return candidate;
+        }
+      }
+      state.imageCache[id] = null;
+      return null;
+    }
+
+    async function preloadImages(data) {
+      await Promise.all(
+        data.map(async (entry) => {
+          const path = await resolveImage(entry.id);
+          return path;
+        })
+      );
+    }
+
+    function setStatus(message) {
+      const statusText = document.getElementById('status-text');
+      statusText.textContent = message;
+    }
+
+    function hideScrollHint() {
+      const hint = document.getElementById('scroll-hint');
+      if (hint) hint.classList.add('hidden');
+    }
+
+    function setupScrollHint() {
+      const onScroll = () => {
+        if (window.scrollY > 40) {
+          hideScrollHint();
+          window.removeEventListener('scroll', onScroll);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    function hideSuccessBanner() {
+      const banner = document.getElementById('success-banner');
+      if (banner) banner.classList.remove('visible');
+    }
+
+    function showSuccessBanner() {
+      const banner = document.getElementById('success-banner');
+      if (banner) banner.classList.add('visible');
+    }
+
+    function resetSession() {
+      state.correctCount = 0;
+      state.isComplete = false;
+      state.usedIds = new Set();
+      state.lastId = null;
+      hideSuccessBanner();
+      clearDetail();
+      setNextButtonLabel('default');
+    }
+
+    function renderChoices(options) {
+      const list = document.getElementById('choice-list');
+      list.innerHTML = '';
+      options.forEach((option) => {
+        const btn = document.createElement('button');
+        btn.className = 'choice';
+        btn.textContent = option.name;
+        btn.dataset.id = option.id;
+        btn.addEventListener('click', () => handleChoice(option.id));
+        list.appendChild(btn);
+      });
+    }
+
+    function showFeedback(isCorrect) {
+      const box = document.getElementById('feedback');
+      const badge = document.createElement('span');
+      badge.className = `badge ${isCorrect ? 'success' : 'danger'}`;
+      badge.textContent = isCorrect ? 'O' : 'X';
+      const text = document.createElement('span');
+      text.textContent = isCorrect ? '정답입니다!' : '오답입니다!';
+      box.innerHTML = '';
+      box.appendChild(badge);
+      box.appendChild(text);
+    }
+
+    function renderDetail(entry) {
+      const panel = document.getElementById('detail-panel');
+      panel.classList.remove('hidden');
+      const headline = document.getElementById('info-headline');
+      const name = entry.name || '이름 미정';
+      const description = entry.info || '정보가 없습니다';
+      headline.textContent = `${name}은 ${description}입니다.`;
+
+      const contactLine = document.getElementById('contact-line');
+      const contactText = entry.mail ? `<a href="mailto:${entry.mail}">${entry.mail}</a>` : '연락처 정보가 없습니다';
+      contactLine.innerHTML = `contact: ${contactText}`;
+
+      const qrBox = document.getElementById('qr-box');
+      const qrImg = document.getElementById('info-qr');
+      if (entry.instagram) {
+        const instaUrl = `https://www.instagram.com/${entry.instagram}`;
+        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(instaUrl)}`;
+        qrImg.onload = () => {
+          qrBox.classList.remove('hidden');
+          scrollToDetail();
+        };
+        qrImg.onerror = () => qrBox.classList.add('hidden');
+        qrImg.src = qrUrl;
+      } else {
+        qrBox.classList.add('hidden');
+        qrImg.src = '';
+      }
+      setTimeout(scrollToDetail, 120);
+    }
+
+    function clearDetail() {
+      const panel = document.getElementById('detail-panel');
+      panel.classList.add('hidden');
+      document.getElementById('feedback').innerHTML = '';
+      document.getElementById('info-headline').textContent = '';
+      const qrBox = document.getElementById('qr-box');
+      const qrImg = document.getElementById('info-qr');
+      document.getElementById('contact-line').textContent = '';
+      qrBox.classList.add('hidden');
+      qrImg.src = '';
+    }
+
+    function setNextButtonLabel(key = 'default') {
+      const btn = document.getElementById('next-btn');
+      btn.textContent = BUTTON_LABELS[key] || BUTTON_LABELS.default;
+      btn.dataset.action = key;
+    }
+
+    function scrollToTop() {
+      const opts = { top: 0, behavior: 'smooth' };
+      window.scrollTo(opts);
+      document.documentElement.scrollTo(opts);
+      setTimeout(() => window.scrollTo({ top: 0, behavior: 'auto' }), 900);
+    }
+
+    function scrollToDetail() {
+      const panel = document.getElementById('detail-panel');
+      if (!panel) return;
+      const rect = panel.getBoundingClientRect();
+      const top = rect.top + window.scrollY - 16;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+
+    function markButtons(selectedId) {
+      const buttons = document.querySelectorAll('.choice');
+      buttons.forEach((btn) => {
+        const isCorrect = btn.dataset.id === state.current.id;
+        const isSelected = btn.dataset.id === selectedId;
+        btn.disabled = true;
+        if (isCorrect) btn.classList.add('correct');
+        if (!isCorrect && isSelected) btn.classList.add('wrong');
+      });
+    }
+
+    function findEntryById(id) {
+      return state.data.find((item) => item.id === id);
+    }
+
+    function handleCompletion() {
+      state.isComplete = true;
+      showSuccessBanner();
+      setNextButtonLabel('restart');
+      setStatus(`성공! ${TARGET_CORRECT}개 모두 맞혔어요. 처음으로를 눌러 새로 시작하세요.`);
+    }
+
+    async function handleChoice(selectedId) {
+      if (state.hasAnswered || state.isComplete) return;
+      state.hasAnswered = true;
+      const isCorrect = selectedId === state.current.id;
+      if (isCorrect) {
+        state.correctCount += 1;
+      } else {
+        hideSuccessBanner();
+      }
+      showFeedback(isCorrect);
+      markButtons(selectedId);
+      const selectedEntry = findEntryById(selectedId) || state.current;
+      renderDetail(isCorrect ? state.current : selectedEntry);
+      if (isCorrect && state.correctCount >= TARGET_CORRECT) {
+        handleCompletion();
+      } else {
+        setNextButtonLabel('default');
+      }
+      scrollToDetail();
+    }
+
+    async function setLogo(entry) {
+      const img = document.getElementById('logo-img');
+      const fallback = document.getElementById('logo-fallback');
+      img.src = '';
+      fallback.classList.remove('visible');
+      const path = await resolveImage(entry.id);
+      if (path) {
+        img.onload = () => fallback.classList.remove('visible');
+        img.onerror = () => fallback.classList.add('visible');
+        img.src = path;
+      } else {
+        fallback.classList.add('visible');
+      }
+    }
+
+    async function nextQuestion() {
+      if (!state.data.length) return;
+      if (state.isComplete) return;
+      clearDetail();
+      hideSuccessBanner();
+      state.hasAnswered = false;
+      setNextButtonLabel('default');
+      const sourceNote = state.dataSource === 'fallback' ? ' (CSV를 불러오지 못해 내장 데이터 사용 중)' : '';
+      const progressNote = ` (${state.correctCount}/${TARGET_CORRECT})`;
+      setStatus(`로고를 보고 학회를 맞혀보세요!${progressNote}${sourceNote}`);
+      const answer = pickAnswer();
+      if (!answer) return;
+      state.current = answer;
+      const options = buildOptions(answer);
+      renderChoices(options);
+      await setLogo(answer);
+    }
+
+    async function init() {
+      initTheme();
+      setupScrollHint();
+      try {
+        const { data, source } = await loadData();
+        state.data = data;
+        state.dataSource = source;
+        if (state.data.length < 3) {
+          setStatus('데이터가 3개 이상 필요합니다. CSV를 확인하세요.');
+          return;
+        }
+        setStatus(`${state.data.length}개 학회 로드 완료${source === 'fallback' ? ' (내장 데이터 사용)' : ''}`);
+        await preloadImages(state.data);
+        await nextQuestion();
+      } catch (err) {
+        console.error(err);
+        setStatus(err.message || '문제를 준비하는 중 오류가 발생했습니다.');
+      }
+    }
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      const action = document.getElementById('next-btn').dataset.action || 'default';
+      if (action === 'restart') {
+        resetSession();
+        scrollToTop();
+        nextQuestion();
+        return;
+      }
+      if (!state.hasAnswered && state.current) {
+        setStatus('답을 선택한 뒤 다음 문제로 넘어갈 수 있어요.');
+        return;
+      }
+      nextQuestion();
+    });
+
+    document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
